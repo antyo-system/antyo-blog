@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Blog - Home</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+ <% if (typeof q === 'undefined') { var q = ''; } %>
+  <% if (typeof page === 'undefined') { var page = 1; } %>
+  <% if (typeof totalPages === 'undefined') { var totalPages = 1; } %>
+
+  <div class="page">
+    <h2 class="route">/home</h2>
+    <div class="card">
+      <h1>Antyo Blog</h1>
+      <form method="GET" action="/home" style="margin-bottom: 16px;">
+        <input type="text" name="q" placeholder="Search..." value="<%= q || '' %>"
+               style="padding:8px 12px;border-radius:8px;border:1px solid #ccc;width:70%;" />
+        <button type="submit" style="padding:8px 14px;border-radius:8px;border:none;
+                background:#2563eb;color:white;cursor:pointer;">Search</button>
+      </form>
+
+      <ul class="article-list">
+        <% articles.forEach(a => { %>
+          <li class="article-item">
+            <a href="/article/<%= a.id %>"><%= a.title %></a>
+            <span class="date"><%= a.date %></span>
+          </li>
+        <% }) %>
+      </ul>
+      <div style="margin-top: 20px; display:flex; gap:10px;">
+  <% if (page > 1) { %>
+    <a href="/home?page=<%= page - 1 %><% if (q) { %>&q=<%= q %><% } %>"
+       class="small-link">← Prev</a>
+  <% } %>
+
+  <% if (page < totalPages) { %>
+    <a href="/home?page=<%= page + 1 %><% if (q) { %>&q=<%= q %><% } %>"
+       class="small-link">Next →</a>
+  <% } %>
+</div>
+
+      <a href="/login" class="small-link">Admin Login</a>
+    </div>
+  </div>
+</body>
+</html>
+<footer>
+  <p>© 2025 Antyo — Powered by ANTYO System ⚙️</p>
+</footer>

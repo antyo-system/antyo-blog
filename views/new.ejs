@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Article</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <h2 class="route">/new</h2>
+    <div class="card">
+      <h1>New Article</h1>
+
+      <form method="POST" action="/new" class="form">
+        <label>Article Title</label>
+        <input type="text" name="title" required />
+
+        
+
+        <label>Content</label>
+        <textarea name="content" rows="10" required></textarea>
+
+        <button type="submit">Publish</button>
+      </form>
+
+      <a href="/admin" class="small-link">← Back to dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

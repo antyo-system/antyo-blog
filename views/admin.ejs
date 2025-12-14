@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <h2 class="route">/admin</h2>
+    <div class="card">
+      <div class="card-header">
+        <h1>Personal Blog</h1>
+        <div>
+          <a href="/new" class="small-link">+ Add</a>
+          <a href="/logout" class="small-link">Logout</a>
+        </div>
+      </div>
+
+      <ul class="article-list">
+        <% articles.forEach(a => { %>
+          <li class="article-item">
+            <span><%= a.title %></span>
+            <div class="admin-actions">
+              <a href="/edit/<%= a.id %>" class="small-link">Edit</a>
+              <form method="POST" action="/delete/<%= a.id %>" style="display:inline;">
+                <button type="submit" class="link-button">Delete</button>
+              </form>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
+<footer>
+  <p>© 2025 Antyo — Powered by ANTYO System ⚙️</p>
+</footer>

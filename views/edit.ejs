@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Article</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <h2 class="route">/edit/<%= id %></h2>
+    <div class="card">
+      <h1>Update Article</h1>
+
+      <form method="POST" action="/edit/<%= id %>" class="form">
+        <label>Article Title</label>
+        <input
+          type="text"
+          name="title"
+          value="<%= article.title %>"
+          required
+        />
+
+        <label>Publishing Date</label>
+        <input
+          type="text"
+          name="date"
+          value="<%= article.date %>"
+          required
+        />
+
+        <label>Content</label>
+        <textarea name="content" rows="10" required><%= article.content %></textarea>
+
+        <button type="submit">Update</button>
+      </form>
+
+      <a href="/admin" class="small-link">← Back to dashboard</a>
+    </div>
+  </div>
+</body>
+</html>
